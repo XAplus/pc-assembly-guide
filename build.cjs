@@ -1,0 +1,5 @@
+const fs=require('node:fs'),read=n=>fs.readFileSync('src/'+n,'utf8')
+let js=['icons','data','model','renderer','checks','after','app'].filter(x=>fs.existsSync('src/'+x+'.js')).map(x=>read(x+'.js')).join('\n;\n')
+new Function(js)
+fs.mkdirSync('dist',{recursive:true})
+fs.writeFileSync('dist/index.html',read('base.html').replace('/*css*/',()=>read('style.css')).replace('/*js*/',()=>js+'\n/*'+read('LICENSE-lucide')+'*/'))

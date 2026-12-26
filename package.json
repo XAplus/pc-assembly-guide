@@ -1,0 +1,15 @@
+{
+  "name": "pc-assembly-guide",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "start": "node serve.cjs",
+    "test": "node test.cjs",
+    "lint": "node lint.cjs",
+    "typecheck": "node typecheck.cjs",
+    "preview": "node render.cjs",
+    "check": "npm run build && npm run lint && npm test && node page.cjs",
+    "sync-page": "npm run build && node page.cjs --sync"
+  }
+}
